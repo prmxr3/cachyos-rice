@@ -1,0 +1,8 @@
+*.bak*
+*.png
+*.jpg
+*.jpeg
+*.webp
+__pycache__/
+settings.toml
+state.toml

@@ -1,0 +1,11 @@
+[Unit]
+Description=Turn off ASUS firmware automatic screen brightness
+ConditionPathExists=/sys/class/firmware-attributes/asus-armoury/attributes/screen_auto_brightness/current_value
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo 0 > /sys/class/firmware-attributes/asus-armoury/attributes/screen_auto_brightness/current_value'
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
